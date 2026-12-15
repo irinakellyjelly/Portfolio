@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="assets/favicon-64.png">
 <title>Irina Kelly — Portfolio</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@400;700;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -32,17 +34,22 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* hero */
 .hero{padding:80px var(--pad) 0;max-width:1400px;margin:0 auto;position:relative;z-index:2}
-.anim{position:relative;width:min(400px,70vw);margin:1.8rem auto .3rem;aspect-ratio:3/2}
-.anim .frame-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;clip-path:inset(0 100% 0 0)}
-.anim .frame-img.on{opacity:1;animation:draw .9s ease forwards}
-@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.anim-label{font:600 clamp(22px,2.6vw,34px)/1 var(--hand);color:var(--blue);margin:0}
-@media (prefers-reduced-motion:reduce){.anim .frame-img.on{animation:none;clip-path:none}}
+.anim{position:relative;width:min(620px,88vw);margin:1.8rem auto .3rem;aspect-ratio:16/9;overflow:hidden}
+.anim video{width:100%;height:100%;display:block;object-fit:contain;filter:brightness(1.07) contrast(1.25)}
+.sound{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:16px;
+ padding:7px 12px 7px 10px;background:var(--navy);color:#fff;font:700 12px/1 var(--sans);cursor:pointer}
+.sound:hover{background:var(--blue)}
+.hello>.sound{position:static;display:flex;margin:14px auto 0}
+.anim .wm{position:absolute;left:86%;top:90.5%;width:13.5%;height:8.5%;background:#fff;border-radius:6px;box-shadow:0 0 6px 4px #fff}
+.anim .wm[hidden]{display:none}
+.sound:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sound svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hello .anim-label{font:600 clamp(22px,2.6vw,34px)/1 var(--hand);color:var(--blue);margin:0}
 .hello{text-align:center;padding:40px 0 12px}
 .hello p{font-size:15px;color:var(--mute)}
 .hello h1{font:400 clamp(64px,12vw,170px)/.9 var(--serif);letter-spacing:-.025em;margin-top:8px}
-.hello .thesis{font:400 clamp(23px,3vw,40px)/1.12 var(--serif);color:var(--navy);max-width:17ch;margin:20px auto 0}
-.hello .thesis em{font-style:italic;color:var(--blue)}
+.thesis{font:400 clamp(24px,3vw,44px)/1.12 var(--serif);color:var(--navy);max-width:88vw;margin:clamp(90px,14vw,180px) auto 0;text-align:center;text-wrap:balance;position:relative;z-index:2}
+.thesis em{font-style:italic;color:var(--blue)}
 
 main{position:relative}
 
@@ -74,9 +81,10 @@ h2 em{font-style:italic}
 .pic .big small{display:block;font:500 14px/1.3 var(--sans);letter-spacing:0;margin-top:10px;opacity:.85;max-width:220px}
 .pic .img{font:600 18px var(--hand);opacity:.75}
 .card h3{font:400 28px/1.12 var(--serif);margin-top:18px}
+.card h3 b{font-weight:600}
 .card p{font-size:14px;margin-top:8px;max-width:40ch}
 .tags{margin-top:14px}
-.tags span{font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+.tags span{font-size:13px;color:var(--mute);margin-right:14px}
 
 /* big rows */
 .rows{list-style:none}
@@ -86,6 +94,17 @@ h2 em{font-style:italic}
 .rows p{grid-column:1/-1;font-size:14px;color:var(--mute);max-width:52ch}
 .rows .when{font-size:13px;color:var(--mute);align-self:center}
 .rows .wip{color:var(--blue);font-weight:600}
+/* link icon button */
+.ti,.ln{color:inherit;text-decoration:none}
+.ti svg,.ln svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ti svg{width:.62em;height:.62em;margin-right:.28em;color:var(--blue);vertical-align:.05em}
+.ti:hover{color:var(--blue)}
+.ln{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;white-space:nowrap}
+.ln svg{width:.85em;height:.85em;margin-right:.22em;vertical-align:-.08em}
+.ln:hover{color:var(--blue)}
+.ti:focus-visible,.ln:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:3px}
+.kicker{display:block;font:italic 400 clamp(20px,2.2vw,30px)/1 var(--serif);color:var(--blue);margin-bottom:2px}
+.rows .shot{grid-column:1/-1;width:100%;border-radius:18px;margin-top:12px;display:block}
 .group{font:600 13px var(--sans);color:var(--mute);margin:34px 0 4px}
 .group:first-child{margin-top:0}
 .award{position:relative}
@@ -94,7 +113,17 @@ h2 em{font-style:italic}
 .award .circle path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round}
 
 /* tilted build cards */
-.stack{display:grid;gap:22px;margin-top:40px;max-width:560px;margin-left:auto}
+.stack{display:grid;gap:22px;margin-top:40px;max-width:560px}
+.sec.r .stack{margin-left:auto}
+/* side-by-side sections: heading in one column, content in the other; side swaps each section */
+.sec.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start;padding-top:110px}
+.sec.side.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.sec.side .head{display:block;width:fit-content;margin:0;position:sticky;top:90px}
+.sec.side.r .head{order:2;justify-self:start}
+.sec.side h2{font-size:clamp(44px,5.4vw,80px)}
+.sec.side>.body,.sec.side>.stack{margin:8px 0 0;max-width:640px}
+.sec.side.r>.body{justify-self:end;width:100%}
+@media (max-width:900px){.sec.side,.sec.side.r{display:block}.sec.side .head{position:relative;top:0}.sec.side>.body,.sec.side>.stack{margin-top:36px}}
 .note-card{padding:26px 28px;border-radius:18px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .note-card:nth-child(1){background:var(--yel95);transform:rotate(-2deg)}
 .note-card:nth-child(2){background:var(--teal95);transform:rotate(1.4deg) translateX(-30px)}
@@ -124,31 +153,47 @@ h2 em{font-style:italic}
 .school span{font-size:13px;color:var(--mute)}
 
 /* teaching */
-.statement{font:400 clamp(40px,5.5vw,76px)/1 var(--serif);letter-spacing:-.02em;max-width:12ch}
+.statement{font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);letter-spacing:-.01em;max-width:22ch}
 .statement i{font-style:italic;color:var(--blue)}
 
 /* quotes */
+.sb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:40px;align-items:start}
+.sb-lead{font-size:18px;color:var(--mute);margin-bottom:28px;max-width:40ch}
+.sb-rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:baseline}
+.sb-rows p{grid-column:auto;font-size:15px}
+.sb-card{max-width:380px}
+.sb-card img{width:100%;border-radius:18px;display:block;box-shadow:0 12px 32px rgba(6,106,254,.14)}
+.sb-card figcaption{font-size:13px;color:var(--mute);margin-top:12px}
+@media (max-width:800px){.sb,.sb-rows li{grid-template-columns:1fr}}
 .quotes{margin-top:50px;border-radius:28px;background:var(--cb95);padding:clamp(24px,4vw,56px);
  columns:2;column-gap:40px}
-.quotes figure{break-inside:avoid;margin-bottom:40px}
-.quotes figure:nth-child(2){padding-top:60px}
-.quotes blockquote{font:400 clamp(24px,2.4vw,32px)/1.18 var(--serif);text-indent:-.4em}
+.quotes figure{break-inside:avoid;margin-bottom:34px}
+.quotes blockquote{font:400 clamp(19px,1.6vw,23px)/1.25 var(--serif);text-indent:-.4em}
 .quotes figcaption{font-size:13px;color:var(--mute);margin-top:12px}
 .quotes figcaption b{color:var(--navy);font-weight:600;display:block}
+.quotes .ctx{display:block;margin-top:4px;font-style:italic}
 
 /* footer */
 footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;padding:80px var(--pad)}
 .foot{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:48px}
-.ill{aspect-ratio:1;max-width:300px;border-radius:20px;background:#fff;display:grid;place-items:center;font:600 22px var(--hand);color:var(--blue)}
+.ill{margin:0;max-width:520px}
+.ill h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);color:var(--navy);margin:0 0 14px}
+.ill-frame{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#fff}
+.ill .replay{right:10px;bottom:10px}
+.ill .replay[hidden]{display:none}
+.replay svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ill video{width:100%;height:100%;object-fit:contain;display:block;filter:brightness(1.07) contrast(1.25)}
+.ill .off-label{font:600 clamp(20px,2vw,28px)/1 var(--hand);color:var(--blue);margin:12px 0 0;text-align:center}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px;align-content:start}
 .contact div{border-top:1px solid #b9cde8;padding-top:16px}
 .contact small{display:block;font-size:14px;color:var(--mute);margin-bottom:34px}
-.contact a{font:400 26px var(--serif);text-decoration:none}
-.contact a:hover{text-decoration:underline;text-underline-offset:5px}
+.contact a{font:400 26px var(--serif);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:6px}
+.contact a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.contact .place{font:400 26px var(--serif)}
 .bye{max-width:1400px;margin:60px auto 0;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 
 @media (max-width:860px){
- .work{grid-template-columns:1fr}.card:nth-child(n){margin-top:0}
+ .work{grid-template-columns:1fr}.card:nth-child(n){margin-top:0;grid-column:auto}
  .quotes{columns:1}.quotes figure:nth-child(2){padding-top:0}
  .foot,.contact,.school{grid-template-columns:1fr}
  .note-card:nth-child(n){transform:none}
@@ -161,7 +206,7 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
 <body>
 <nav>
   <a class="brand" href="#top"><img src="assets/salesforce-logo.svg" alt="Salesforce">Irina Kelly</a>
-  <div class="links"><a href="#projects">Projects</a><a href="#ai">AI</a><a href="#sessions">Enablement</a><a href="#scale">Build</a><a href="#learning">Learning</a><a href="#contact">Contact</a><a href="Irina_Kelly_Resume.pdf" target="_blank">Resume</a></div>
+  <div class="links"><a href="#projects">Projects</a><a href="#ai">AI</a><a href="#scale">Resources</a><a href="#sessions">Enablement</a><a href="#learning">Learning</a><a href="#contact">Contact</a><a href="Irina_Kelly_Resume.pdf" target="_blank">Resume</a></div>
 </nav>
 
 <main id="top">
@@ -170,45 +215,46 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
   <div class="hello">
     <p>Sr. UX Designer, Salesforce Experience Services</p>
     <h1>Irina Kelly</h1>
-    <div class="anim" role="img" aria-label="What I do, drawn in sequence: UX, AI, Teach, Innovate">
-      <img class="frame-img on" src="images/hero/ux.png" alt="">
-      <img class="frame-img" src="images/hero/ai.png" alt="">
-      <img class="frame-img" src="images/hero/teach.png" alt="">
-      <img class="frame-img" src="images/hero/innovate.png" alt="">
+    <div class="anim">
+      <video src="images/hero/hero.mp4" autoplay muted loop playsinline aria-label="Animated doodles of what I do: UX, UX + AI, Teaching AI, Innovation"></video>
+      <span class="wm" aria-hidden="true"></span>
     </div>
-    <p class="anim-label">UX</p>
-    <p class="thesis">UX is being rewritten. Screens people click are becoming <em>agents people talk to</em>. I design that shift for enterprise, and I teach teams to build it.</p>
+    <p class="anim-label" aria-live="off">UX</p>
+    <button class="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Sound on</span></button>
   </div>
 </header>
+
+<p class="thesis">Transform customer wins into <em>repeatable frameworks</em> that scale across the team.</p>
 
 <section class="sec" id="projects">
   <div class="head" data-thread>
     <span class="num">01</span>
+    <span class="kicker">Most recent</span>
     <h2>Customer projects</h2>
   </div>
   <div class="work">
     <article class="card">
-      <div class="pic"><span class="img">image coming</span><span class="big">3 days<small>Working agents demoed in the first three days of the engagement</small></span></div>
-      <h3>Aledade: North Star experience and agent persona</h3>
-      <p>Co-led experience design for the North Star vision and the agent persona.</p>
+      <div class="pic"><span></span><span class="big">3 days<small>Working agents demoed in the first three days of the engagement</small></span></div>
+      <h3><b>Aledade:</b> North Star experience and agent persona</h3>
+      <p>Co-led experience design across <a class="ln" href="https://www.figma.com/files/703658576655895766/folder/625734900" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Phase 0</a> and <a class="ln" href="https://www.figma.com/files/703658576655895766/folder/667155529" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Phase 1</a>, including the <a class="ln" href="https://git.soma.salesforce.com/pages/irina-kelly/Aledade-Agent-Personality/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>agent persona</a>.</p>
       <div class="tags"><span>Agentforce</span><span>Healthcare</span></div>
     </article>
     <article class="card">
-      <div class="pic"><span class="img">image coming</span><span class="big">Voice agent<small>Field-seller future state, from research to a tested conversational flow</small></span></div>
-      <h3>JM&amp;A: field seller future state and voice agent</h3>
-      <p>Research synthesis, Jobs To Be Done, journey map and a voice Agentforce prototype.</p>
+      <div class="pic"><span></span><span class="big">Voice agent<small>Field-seller future state, from research to a tested conversational flow</small></span></div>
+      <h3><b>JM&amp;A:</b> field seller future state and voice agent</h3>
+      <p>Research synthesis, <a class="ln" href="https://www.figma.com/board/rQlv5VA8ENGzXCU9A1ey08/JM-A-FigJam?t=GABW0Bqcsjg1SiiJ-6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Jobs To Be Done</a>, journey map and a <a class="ln" href="https://www.figma.com/make/IeX3wP99vDTVI8ss8cPpFd/JM-A-Prototype?t=GABW0Bqcsjg1SiiJ-6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>voice Agentforce prototype</a>.</p>
       <div class="tags"><span>Voice agent</span><span>CRM strategy</span></div>
     </article>
     <article class="card">
-      <div class="pic"><span class="img">image coming</span><span class="big">Future state<small>Use cases and new features, defined with the customer</small></span></div>
-      <h3>Lennar: shaping the Agentforce experience</h3>
-      <p>Led customer conversations on use cases, new features and future states.</p>
+      <div class="pic"><span></span><span class="big">Future state<small>Use cases and new features, defined with the customer</small></span></div>
+      <h3><b>Lennar:</b> shaping the Agentforce experience</h3>
+      <p>Led customer conversations on use cases, new features and future states. Built the <a class="ln" href="https://www.figma.com/board/JR4z7p8a36tfQEnKfgl1vi/Lennar---Information-Architecture?t=fWf4Aa2WhKnPXNWp-6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>information architecture and client workshops</a>.</p>
       <div class="tags"><span>Agentforce</span></div>
     </article>
   </div>
 </section>
 
-<section class="sec r" id="ai">
+<section class="sec r side" id="ai">
   <div class="head" data-thread>
     <span class="num">02</span>
     <h2>AI way of <em>working</em></h2>
@@ -222,60 +268,59 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
         <span class="scrib" style="right:-58px;top:-22px;transform:rotate(10deg)">won!</span></div>
         <p>HLS FY27 Q3 award, given to the Aledade Phase 0 team.</p>
       </li>
-      <li><h3>Agents develop</h3><p><span class="missing">Missing: what this line covers</span></p></li>
+      <li><h3>Agent development workshops</h3><p>I led workshops for Hallmark and Lennar to develop their agents and conversation flows.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="sessions">
+<section class="sec side" id="scale">
   <div class="head" data-thread>
     <span class="num">03</span>
-    <h2>Enablement sessions</h2>
-    <span class="scrib" style="right:-170px;top:-4px;transform:rotate(-5deg)">co-lead and present</span>
-  </div>
-  <div class="body">
-    <p class="group">Sessions I led or co-led</p>
-    <ul class="rows">
-      <li><h3>How to Talk to AI</h3><p>PACE XS Monthly AI Shareout.</p></li>
-      <li><h3>Prompting and Research Synthesis Masterclass</h3></li>
-      <li><h3>How to navigate AI Suite and Claude Code</h3></li>
-      <li><h3>AI-Assisted Sandbox Prototyping</h3><p>Co-presented with Sonia Jones.</p></li>
-    </ul>
-    <p class="group">Also</p>
-    <ul class="rows">
-      <li><h3>Bio Page Competition</h3><p>Claude Code adoption was low, so we ran a contest that got people building with it. I co-ran it and held office hours.</p><p><span class="missing">Missing link</span></p></li>
-      <li><h3>Salesforce article: AI in Design</h3><p><span class="missing">Missing link</span></p></li>
-      <li><h3>Article 2026</h3><span class="when wip">In progress</span></li>
-      <li><h3>AI-native learning poster</h3><p><span class="missing">Missing image</span></p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec r" id="scale">
-  <div class="head" data-thread>
-    <span class="num">04</span>
-    <h2>Build to scale</h2>
+    <h2>Reusable resources</h2>
   </div>
   <div class="stack">
     <div class="note-card">
       <div class="chips"><span class="chip">Co-lead</span><span class="chip live">Live</span></div>
-      <h3>XS Initiatives Resource Hub</h3>
-      <p>One place for the team’s AI initiatives, tools and learning resources.</p>
+      <h3><a class="ti" href="https://git.soma.salesforce.com/pages/irina-kelly/XS-Initiative/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>XS Initiatives Resource Hub</a></h3>
+      <p>One place for the team's AI initiatives, tools and learning resources.</p>
     </div>
     <div class="note-card">
       <div class="chips"><span class="chip">Co-lead</span><span class="chip prog">In progress</span></div>
-      <h3>Conversational design</h3>
-      <p><span class="missing">Confirm title (sketch said “Conversational ides”)</span></p>
+      <h3><a class="ti" href="https://www.figma.com/board/IBYfgiJwM6tIxqb2ebAZXt/Phase-1---Workshop-Studio?node-id=124-1555&amp;t=AlMfqctXuiELiGKs-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Conversational Design Methodology and Template</a></h3>
+      <p>Template in progress.</p>
     </div>
     <div class="note-card">
       <div class="chips"><span class="chip lead">Lead</span><span class="chip prog">In progress</span></div>
       <h3>XD Template Bank</h3>
-      <p>Reusable Claude-artifact templates, such as personas and journey maps, for AI-native projects. Kicked off Dec 9 with five volunteers.</p>
+      <p>Reusable Claude-artifact templates that teams can use to jump-start their projects, build on and move faster.</p>
     </div>
   </div>
 </section>
 
-<section class="sec" id="learning">
+<section class="sec r side" id="sessions">
+  <div class="head" data-thread>
+    <span class="num">04</span>
+    <h2>AI enablement sessions</h2>
+    <span class="scrib" style="right:0;top:-26px;transform:rotate(-4deg)">co-lead and present</span>
+  </div>
+  <div class="body">
+    <p class="group">Sessions I led or co-led</p>
+    <ul class="rows">
+      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/14yoc7y8A_R4AhWJrzr3DTfv8vK4MwzCyfRGUFSUm3BM/edit?usp=drive_web&amp;ouid=111487226531022708624" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>How to Talk to AI</a></h3></li>
+      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/1oiPjIbOav1vuMvIj2vusvXq6J0rD0p9yBsMPb-P3bfA/edit?usp=drive_web&amp;ouid=111487226531022708624" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>How to navigate AI Suite and Claude Code</a></h3></li>
+      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/1HwJoKiTmi0l-fdoDcbtyj5rytT0MOeug/edit?slide=id.g3fb93253269_0_7995#slide=id.g3fb93253269_0_7995" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>AI-Assisted Sandbox Prototyping</a></h3></li>
+    </ul>
+    <p class="group">Also</p>
+    <ul class="rows">
+      <li><h3><a class="ti" href="https://salesforce.enterprise.slack.com/docs/T01G0063H29/F0BJAU4L5CZ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Bio Page Competition</a></h3><p>Claude Code adoption was low, so we ran a contest that got people building with it. I co-led it, held office hours and was a top-5 finalist. 21 people built a page and 22 voted.</p></li>
+      <li><h3><a class="ti" href="https://www.salesforce.com/blog/ai-in-design-2025-what-real-use-taught-us/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Salesforce article: AI in Design 2025: What Real Use Taught Us</a></h3><p>Salesforce blog, May 2026. Co-author.</p></li>
+      <li><h3><a class="ti" href="https://git.soma.salesforce.com/pages/irina-kelly/AI-Native-Lessons-Learner-Part-1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>AI-native learning poster</a></h3></li>
+      <li><h3>SF Article 2026 “Year one of AI Native”</h3><span class="when wip">In progress</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec side" id="learning">
   <div class="head" data-thread>
     <span class="num">05</span>
     <h2>Constantly <em>learning</em></h2>
@@ -300,12 +345,13 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
       <div><b>Pratt</b><span>AI Design</span></div>
       <div><b>General Assembly</b><span>UX Immersive</span></div>
       <div><b>UCLA</b><span>Marketing Certificate</span></div>
+      <div><b>Stanford</b><span>Vibe Coding</span></div>
+      <div><b>MIT</b><span>Effective Communications</span></div>
     </div>
-    <p><span class="missing">Confirm: add Vibe Coding (Stanford) and Effective Communications (MIT) from the sketch?</span></p>
   </div>
 </section>
 
-<section class="sec r" id="teaching">
+<section class="sec r side" id="teaching">
   <div class="head" data-thread>
     <span class="num">06</span>
     <h2>And teaching</h2>
@@ -313,35 +359,65 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
   <div class="body">
     <p class="statement">Teaching keeps me <i>current</i>.</p>
     <ul class="rows" style="margin-top:32px">
-      <li><h3>Pratt</h3><span class="when">Since Dec 2023</span><p>Lecturer, AI in Design.</p></li>
+      <li><h3><a class="ti" href="https://www.pratt.edu/continuing-and-professional-studies/certificates/ai-design/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Pratt Institute</a></h3><span class="when">Since Dec 2023</span><p>Lecturer, AI in Design. I teach the class “Workflows with AI”.</p>
+        <img class="shot" src="images/teaching/pratt.png" alt="Pratt AI in Design class: AI-generated fashion, product and packaging images and a ChatGPT business model canvas, under the prompt “Designers Harnessing AI to Empower New Ideas”"></li>
       <li><h3>How I stay up to date</h3><p>I teach AI to design students, so I test the newest tools every term and bring what works back to my team.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="sec" id="colleagues">
+<section class="sec" id="slackbot">
   <div class="head" data-thread>
     <span class="num">07</span>
-    <h2>What colleagues say</h2>
+    <h2>What Slackbot saw in my year</h2>
+  </div>
+  <div class="sb">
+    <div>
+      <p class="sb-lead">It read a year of my messages and named five habits.</p>
+      <ul class="rows sb-rows">
+      <li><h3>Scope whisperer</h3><p>Keeps internal findings apart from client-facing wireframes.</p></li>
+      <li><h3>Customer-ready translator</h3><p>Turns messy requirements into language a client can share.</p></li>
+      <li><h3>AI-native builder</h3><p>Template banks for personas; agent personas shipped as web pages.</p></li>
+      <li><h3>Feedback closer</h3><p>Every client comment tracked, answered and reported back.</p></li>
+      <li><h3>Thoughtful collaborator</h3><p>Asks the question that surfaces the hidden risk.</p></li>
+      </ul>
+    </div>
+    <figure class="sb-card"><img src="images/slackbot/clarity-connoisseur.png" alt="Slack year-end card: Your Slack persona, The Clarity Connoisseur. Blocks of text? You knock 'em down. Whether it's bullets, bolding, or a strategic emoji, you know how to make information easy to take in."><figcaption>My Slack persona: the Clarity Connoisseur.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec r" id="colleagues">
+  <div class="head" data-thread>
+    <span class="num">08</span>
+    <h2>Feedback from team and customers</h2>
   </div>
   <div class="quotes">
-    <figure><blockquote>“Designed and delivered a large portion of the North Star experience… She’s done GREAT work!”</blockquote><figcaption><b>Cheryn Flanagan</b>Sr Director, Business Strategy – Services</figcaption></figure>
-    <figure><blockquote>“She develops beautiful and intuitive solutions.”</blockquote><figcaption><b>Andrew Felrice</b>Services Practices Director</figcaption></figure>
+    <figure><blockquote>“Designed and delivered a large portion of the North Star experience… She's done GREAT work!”</blockquote><figcaption><b>Cheryn Flanagan</b>Sr Director, Business Strategy – Services</figcaption></figure>
+    <figure><blockquote>“Irina Kelly joined the Hallmark team to fill the very big shoes of our prior UX Architect/Business Strategist — and she crushed it! She is extremely smart and has a strategic mindset. She's curious and thoughtful, takes direction, and drives deliverables to deliver on time while providing value.”</blockquote><figcaption><b>Kate Loftus</b>Engagement Delivery Director</figcaption></figure>
     <figure><blockquote>“About 3 months into a 6-month implementation project, and it was done in 3 days.”</blockquote><figcaption><b>Colby Ricker</b>VP Product Management, Aledade</figcaption></figure>
-    <figure><blockquote>“You consistently show up in leading the way on how we leverage AI!”</blockquote><figcaption><b>Nadeje Felix</b></figcaption></figure>
+    <figure><blockquote>“Her UX experience and attention to detail has been impeccable as she’s helped us navigate through multiple UX and process challenges.”</blockquote><figcaption><b>James Hogan</b>UX Product Owner, Valvoline</figcaption></figure>
+    <figure><blockquote>“She's way ahead on this and it looks like she delivered an awesome customer workshop.”</blockquote><figcaption><b>Nathan Lucy</b>Senior Agentic Experience Specialist<span class="ctx">Her agent persona tool feedback will go into his next version.</span></figcaption></figure>
+    <figure><blockquote>“Your UX expertise has been invaluable… Having another advocate for the customer experience to partner with the development team raised the bar on what we'll be delivering.”</blockquote><figcaption><b>Jason Powell</b>Sr. Product Owner, Valvoline</figcaption></figure>
+    <figure><blockquote>“She develops beautiful and intuitive solutions.”</blockquote><figcaption><b>Andrew Felrice</b>Services Practices Director</figcaption></figure>
+    <figure><blockquote>“You consistently show up in leading the way on how we leverage AI!”</blockquote><figcaption><b>Nadeje Felix</b>Senior Director, Portfolio Services</figcaption></figure>
   </div>
 </section>
 </main>
 
 <footer id="contact">
   <div class="foot">
-    <div class="ill">illustration coming</div>
+    <figure class="ill">
+      <h3>When I'm not working</h3>
+      <div class="ill-frame"><video src="images/offwork/offwork.mp4" muted playsinline preload="auto" aria-label="Animated doodles of what I do outside work: building Lego at home, reading, dancing jazz, drawing with my daughter, hiking with family"></video>
+        <button class="sound replay" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Play again</span></button></div>
+      <figcaption class="off-label" aria-live="off">Lego architect at home</figcaption>
+    </figure>
     <div class="contact">
-      <div><small>Want to work together?</small><a href="#"><span class="missing">Missing email</span></a></div>
-      <div><small>Want to see more work?</small><a href="#"><span class="missing">Missing link</span></a></div>
-      <div><small>Want the full resume?</small><a href="Irina_Kelly_Resume.pdf" target="_blank">Download (PDF)</a></div>
-      <div><small>Want to learn with me?</small><a href="#sessions">Enablement sessions</a></div>
-      <div><small>Based in</small><a href="#top">New York</a></div>
+      <div><small>Email</small><a href="mailto:irina.kelly@salesforce.com">irina.kelly@salesforce.com</a></div>
+      <div><small>Slack</small><a href="https://salesforce.enterprise.slack.com/team/U02PR8ANCMR" target="_blank" rel="noopener">Message me on Slack</a></div>
+      <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/irinakelly/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+      <div><small>Resume</small><a href="Irina_Kelly_Resume.pdf" target="_blank">Download (PDF)</a></div>
+      <div><small>Based in</small><span class="place">New York</span></div>
     </div>
   </div>
   <div class="bye"><span>Irina Kelly, 2026</span><a href="#top">Back to top</a></div>
@@ -363,15 +439,41 @@ document.querySelectorAll('.head h2').forEach((h,i)=>{
   h.after(s);
 });
 
-// hero doodle sequence: draw one, then the next
-const frames=[...document.querySelectorAll('.anim .frame-img')];
+// hero video: label under it follows the scene; sound button toggles audio
+const vid=document.querySelector('.anim video');
 const labelEl=document.querySelector('.anim-label');
-const labels=['UX','AI','Teach','Innovate'];
-if(frames.length){
-  let i2=0;
-  const show=i=>{frames.forEach(f=>f.classList.remove('on'));const f=frames[i];void f.offsetWidth;f.classList.add('on');if(labelEl)labelEl.textContent=labels[i];};
-  show(0);
-  setInterval(()=>{i2=(i2+1)%frames.length;show(i2);},2400);
+const sndBtn=document.querySelector('.hello .sound');const wm=document.querySelector('.anim .wm');
+if(vid){
+  // scene cuts measured from the video (seconds)
+  const scenes=[[0,'UX'],[2.58,'UX + AI'],[5.04,'Teaching AI'],[7.54,'Innovation']];
+  if(reduce){vid.removeAttribute('autoplay');vid.pause();}
+  const tick=()=>{const t=vid.currentTime;let l=scenes[0][1];for(const [s0,n] of scenes)if(t>=s0)l=n;
+    if(labelEl.textContent!==l){labelEl.textContent=l;
+      // white patch hides the KlingAI watermark, except in the Teaching scene where the drawing fills that corner
+      wm.hidden=(l==='Teaching AI');}
+    requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+  sndBtn.addEventListener('click',()=>{vid.muted=!vid.muted;if(vid.paused)vid.play();
+    sndBtn.setAttribute('aria-pressed',String(!vid.muted));
+    sndBtn.querySelector('span').textContent=vid.muted?'Sound on':'Sound off';
+    sndBtn.querySelector('.wave').style.display=vid.muted?'':'none';});
+}
+// footer animation: label follows the scene (cuts measured from the video, seconds)
+const offVid=document.querySelector('.ill video'),offLabel=document.querySelector('.off-label');
+if(offVid){
+  const offScenes=[[0,'Lego architect at home'],[2.17,'Reading Yesteryear'],[4.08,'Dancing jazz with my friend'],[6.17,'Drawing with my daughter'],[8.21,'Hiking on every trip with family']];
+  const replay=document.querySelector('.replay');
+  // plays once, then stops and shows "Play again"
+  offVid.addEventListener('ended',()=>{replay.hidden=false;});
+  replay.addEventListener('click',()=>{replay.hidden=true;offVid.currentTime=0;offVid.play();});
+  if(reduce){replay.querySelector('span').textContent='Play';replay.hidden=false;}
+  else{ // start the first time the footer scrolls into view
+    const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){offVid.play();io.disconnect();}},{threshold:.5});
+    io.observe(offVid);
+  }
+  const offTick=()=>{const t=offVid.currentTime;let l=offScenes[0][1];for(const [s0,n] of offScenes)if(t>=s0)l=n;
+    if(offLabel.textContent!==l)offLabel.textContent=l;requestAnimationFrame(offTick);};
+  requestAnimationFrame(offTick);
 }
 })();
 </script>
