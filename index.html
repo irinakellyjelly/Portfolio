@@ -85,6 +85,9 @@ h2 em{font-style:italic}
 .card p{font-size:14px;margin-top:8px;max-width:40ch}
 .tags{margin-top:14px}
 .tags span{font-size:13px;color:var(--mute);margin-right:14px}
+.conf{display:flex;gap:12px;align-items:flex-start;max-width:660px;margin:0 0 40px;font:400 15px/1.55 var(--sans);color:var(--mute)}
+.conf svg{flex:none;width:17px;height:17px;margin-top:3px;fill:none;stroke:var(--blue);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.conf b{font-weight:700;color:var(--navy)}
 
 /* big rows */
 .rows{list-style:none}
@@ -232,18 +235,19 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
     <span class="kicker">Most recent</span>
     <h2>Customer projects</h2>
   </div>
+  <p class="conf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Client work is confidential,</b> so the details here stay high level. In an interview, I can walk you through the work itself.</span></p>
   <div class="work">
     <article class="card">
       <div class="pic"><span></span><span class="big">3 days<small>Working agents demoed in the first three days of the engagement</small></span></div>
       <h3><b>Enterprise healthcare client:</b> North Star experience and agent persona</h3>
-      <p>Co-led experience design across <a class="ln" href="https://www.figma.com/files/703658576655895766/folder/625734900" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Phase 0</a> and <a class="ln" href="https://www.figma.com/files/703658576655895766/folder/667155529" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Phase 1</a>, including the agent persona.</p>
+      <p>Co-led experience design across Phase 0 and Phase 1, including the agent persona.</p>
       <div class="tags"><span>Agentforce</span><span>Healthcare</span></div>
     </article>
     <article class="card">
-      <div class="pic"><span></span><span class="big">Voice agent<small>Field-seller future state, from research to a tested conversational flow</small></span></div>
-      <h3><b>Enterprise sales team:</b> field seller future state and voice agent</h3>
-      <p>Research synthesis, Jobs To Be Done, journey map and a voice Agentforce prototype.</p>
-      <div class="tags"><span>Voice agent</span><span>CRM strategy</span></div>
+      <div class="pic"><span></span><span class="big">Jobs To Be Done<small>Field-seller future state, with a small voice-style prototype</small></span></div>
+      <h3><b>Enterprise sales team:</b> field seller future state</h3>
+      <p>Defined the future state through research synthesis, Jobs To Be Done and a journey map. Built a small prototype to explore a voice-like experience.</p>
+      <div class="tags"><span>Future state</span><span>CRM strategy</span></div>
     </article>
     <article class="card">
       <div class="pic"><span></span><span class="big">Future state<small>Use cases and new features, defined with the customer</small></span></div>
@@ -281,12 +285,12 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
   <div class="stack">
     <div class="note-card">
       <div class="chips"><span class="chip">Co-lead</span><span class="chip live">Live</span></div>
-      <h3><a class="ti" href="https://git.soma.salesforce.com/pages/irina-kelly/XS-Initiative/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>XS Initiatives Resource Hub</a></h3>
+      <h3>XS Initiatives Resource Hub</h3>
       <p>One place for the team's AI initiatives, tools and learning resources.</p>
     </div>
     <div class="note-card">
       <div class="chips"><span class="chip">Co-lead</span><span class="chip prog">In progress</span></div>
-      <h3><a class="ti" href="https://www.figma.com/board/IBYfgiJwM6tIxqb2ebAZXt/Phase-1---Workshop-Studio?node-id=124-1555&amp;t=AlMfqctXuiELiGKs-1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Conversational Design Methodology and Template</a></h3>
+      <h3>Conversational Design Methodology and Template</h3>
       <p>Template in progress.</p>
     </div>
     <div class="note-card">
@@ -306,15 +310,15 @@ footer{position:relative;z-index:2;background:var(--cb95);margin-top:140px;paddi
   <div class="body">
     <p class="group">Sessions I led or co-led</p>
     <ul class="rows">
-      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/14yoc7y8A_R4AhWJrzr3DTfv8vK4MwzCyfRGUFSUm3BM/edit?usp=drive_web&amp;ouid=111487226531022708624" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>How to Talk to AI</a></h3></li>
-      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/1oiPjIbOav1vuMvIj2vusvXq6J0rD0p9yBsMPb-P3bfA/edit?usp=drive_web&amp;ouid=111487226531022708624" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>How to navigate AI Suite and Claude Code</a></h3></li>
-      <li><h3><a class="ti" href="https://docs.google.com/presentation/d/1HwJoKiTmi0l-fdoDcbtyj5rytT0MOeug/edit?slide=id.g3fb93253269_0_7995#slide=id.g3fb93253269_0_7995" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>AI-Assisted Sandbox Prototyping</a></h3></li>
+      <li><h3>How to Talk to AI</h3></li>
+      <li><h3>How to navigate AI Suite and Claude Code</h3></li>
+      <li><h3>AI-Assisted Sandbox Prototyping</h3></li>
     </ul>
     <p class="group">Also</p>
     <ul class="rows">
-      <li><h3><a class="ti" href="https://salesforce.enterprise.slack.com/docs/T01G0063H29/F0BJAU4L5CZ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Bio Page Competition</a></h3><p>Claude Code adoption was low, so we ran a contest that got people building with it. I co-led it, held office hours and was a top-5 finalist. 21 people built a page and 22 voted.</p></li>
+      <li><h3>Bio Page Competition</h3><p>Claude Code contest. Co-led.</p></li>
       <li><h3><a class="ti" href="https://www.salesforce.com/blog/ai-in-design-2025-what-real-use-taught-us/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Salesforce article: AI in Design 2025: What Real Use Taught Us</a></h3><p>Salesforce blog, May 2026. Co-author.</p></li>
-      <li><h3><a class="ti" href="https://git.soma.salesforce.com/pages/irina-kelly/AI-Native-Lessons-Learner-Part-1/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>AI-native learning poster</a></h3></li>
+      <li><h3>AI-native learning poster</h3></li>
       <li><h3>SF Article 2026 “Year one of AI Native”</h3><span class="when wip">In progress</span></li>
     </ul>
   </div>
